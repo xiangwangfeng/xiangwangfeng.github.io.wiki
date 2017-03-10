@@ -1,4 +1,4 @@
-欢迎来到阿毛的 `wiki`。
+欢迎来到阿毛的 `Wiki`。
 
 ![](https://github.com/xiangwangfeng/xiangwangfeng.github.io/wiki/images/avatar.jpg)
 
