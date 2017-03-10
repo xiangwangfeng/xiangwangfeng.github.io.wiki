@@ -1,1 +1,6 @@
-Welcome to the xiangwangfeng.github.io wiki!
+欢迎来到阿毛的 `wiki`。
+
+![](./images/avatar.jpg)
+
+
+和博客不同，这里更侧重于整理，内容也不仅限于技术而已。
