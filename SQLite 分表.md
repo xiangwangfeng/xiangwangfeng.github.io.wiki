@@ -3,7 +3,7 @@
 
 ## 动机
 
-以 IM APP 为例，常常产生几万，几十万条，甚至上百万条消息，单表状态下并不能很好的满足查询，拍个脑袋，将数据库按照联系人进行分表，等同于进行分区，能够有效加快后续针对单个联系人的查询速度。(其实并不是这样)
+以 IM APP 为例，常常产生几万，几十万条，甚至上百万条消息，单表状态下并不能很好的满足查询，拍个脑袋，将数据库按照联系人进行分表，等同于进行分区，能够有效加快后续针对单个联系人的查询速度。(`其实并不完全对`)
 
 ## 理论分析
 
@@ -15,11 +15,11 @@
 
 分表后查询效果得到较大提升。
 
-## 问题
+## 后续问题
 
 分表后，当表数量超过千这个数量级后，对于内存和启动速度都会有较大影响。原因在于当数据库被打开后，整个 `schema` 都会被扫描并进行解析，最终形成一棵树结构并保存在内存中。当我们将单表拆分为多表时，对应的表信息和索引信息同样成比例增加，这就导致了数据库启动时解析时间的延长和内存占用的变大。 `Whenever a database is opened, the entire schema is scanned and parsed and a parse tree for the schema is held in memory. That means that database connection startup time and initial memory usage is proportional to the size of the schema.`
 
-从 `WeMobileDev` 的数据来看，`2000` 张表大约需要 `2-4 s` 的解析时间。
+从 `WeMobileDev` 的数据来看，`2000` 张表大约需要 `2-4 s` 的解析时间。云信本身的测试数据而言， `10000` 张表大约需要 `5 s` 左右。
 
 ## 结论
 
