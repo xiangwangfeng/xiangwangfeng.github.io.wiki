@@ -17,7 +17,9 @@
 
 ## 后续问题
 
-分表后，当表数量超过千这个数量级后，对于内存和启动速度都会有较大影响。原因在于当数据库被打开后，整个 `schema` 都会被扫描并进行解析，最终形成一棵树结构并保存在内存中。当我们将单表拆分为多表时，对应的表信息和索引信息同样成比例增加，这就导致了数据库启动时解析时间的延长和内存占用的变大。 `Whenever a database is opened, the entire schema is scanned and parsed and a parse tree for the schema is held in memory. That means that database connection startup time and initial memory usage is proportional to the size of the schema.`
+分表后，当表数量超过千这个数量级后，对于内存和启动速度都会有较大影响。原因在于当数据库被打开后，整个 `schema` 都会被扫描并进行解析，最终形成一棵树结构并保存在内存中。当我们将单表拆分为多表时，对应的表信息和索引信息同样成比例增加，这就导致了数据库启动时解析时间的延长和内存占用的变大。 
+
+`Whenever a database is opened, the entire schema is scanned and parsed and a parse tree for the schema is held in memory. That means that database connection startup time and initial memory usage is proportional to the size of the schema.`
 
 从 `WeMobileDev` 的数据来看，`2000` 张表大约需要 `2-4 s` 的解析时间。云信本身的测试数据而言， `10000` 张表大约需要 `5 s` 左右。
 
@@ -25,7 +27,9 @@
 
 在能够控制表数量的前提下，分表是有效的。
 
-一旦表数目超过千万级别后，分表带来的启动速度变慢将难以接受。仍推荐使用单表结构，但需要更加复杂的优化，如像 `WeMobileDev` 中的做法一样，减少索引长度，变现增加单个页内可容纳的信息量，减少页数目，减少搜索层级，加快搜索过程。
+一旦表数目超过千万级别后，分表带来的启动速度变慢将难以接受，启动时将扫描 `sqlite_master` 并解析，最终形成内存中的树结构。在其中由于 `SQLite` 默认的 `rehash` 实现中对桶数量有限制，而使得插入大量数据时效率从哈希表退化为链表插入效率，可以通过修改 `SQLITE_MALLOC_SOFT_LIMIT` 放大限制。
+
+或者仍推荐使用单表结构，但需要更加复杂的优化，如像 `WeMobileDev` 中的做法一样，减少索引长度，变现增加单个页内可容纳的信息量，减少页数目，减少搜索层级，加快搜索过程。
 
 
 
