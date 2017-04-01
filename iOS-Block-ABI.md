@@ -60,11 +60,5 @@ struct Block_literal_1 {
 ### import variable
 
 * 引入 `常量变量` 时，直接在 `Block_literal` 中引入对应的 `常量变量`，如果变量是 `Block`，同时需要初始化对应的 `copy_helper` 和 `dispose_helper`
-* 引入 `__block variable` 时，需要在 `Block_literal` 中引入对应变量和 `forwarding` 指针指向 `Block_literal`，同时访问 `__block variable` 时通过 `self->forwarding->capture_varible`进行。这样，当 `stack` 上的 `Block` 被拷贝至 `heap` 上时，`stack->forwarding = heap`，使得无论是调用 `stack` 还是 `heap` 上的 `Block` 都能够访问统一的变量。
+* 引入 `__block variable` 时，需要在 `Block_literal` 中引入对应变量和 `forwarding` 指针指向 `Block_literal`，同时访问 `__block variable` 时通过 `self->forwarding->capture_varible` 进行。这样，当 `stack` 上的 `Block` 被拷贝至 `heap` 上时，`stack->forwarding = heap`，使得无论是调用 `stack` 还是 `heap` 上的 `Block` 都能够访问统一的变量。
 
-
-## Objective-C 支持
-
-
-
-## C++ 支持
