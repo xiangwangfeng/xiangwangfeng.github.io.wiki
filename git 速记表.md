@@ -15,17 +15,17 @@
 
 支持参数
 
-* --author==“Alex Kras" – Only show commits made by a certain author
-* --name-only – Only show names of files that changed
-* --oneline – Show commit data compressed to one line
-* --graph – Show dependency tree for all commits
-* --reverse – Show commits in reverse order (Oldest commit first)
-* --after – Show all commits that happened after certain date
-* --before – Show all commits that happened before certain data
+* `--author=="Xiang Wangfeng"` - 只显示指定提交者的日志
+* `--name-only` - 只显示指定文件记录
+* `--oneline` - 压缩记录到一行
+* `--graph` - 显示日志依赖树结构
+* `--reverse` – 逆向显示
+* `--after` – 显示在某个时间点后的日志
+* `--before` – 显示在某个时间点💰的日志
 
 举例
 
-`git log --author="Alex Kras" --after="1 week ago" --oneline`
+`git log --author="Xiang Wangfeng" --after="1 week ago" --oneline`
 
 ## 分支
 
@@ -46,8 +46,9 @@
 
 ### 建立分支
 
-`git push origin localbranchname:remotebranchname`
-`git push origin branchname` (本地和远程分支名一致)
+* `git push origin localbranchname:remotebranchname`
+
+* `git push origin branchname` (本地和远程分支名一致)
 
 ### 删除远程分支
 
