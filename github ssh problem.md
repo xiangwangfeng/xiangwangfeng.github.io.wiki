@@ -12,9 +12,14 @@ Hi xxx! You've successfully authenticated, but GitHub does not provide shell acc
 $ sudo vim ~/.ssh/config
 
 # Add section below to it
+
 Host github.com
+
 Hostname ssh.github.com
+
 Port 443
+
+
 
 ## Verify
 $ ssh -T git@github.com
