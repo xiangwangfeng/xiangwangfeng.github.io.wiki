@@ -49,6 +49,8 @@
 
 **一个线程只有拥有低级别锁时才能够获得更高一级的锁**
 
+```c
+
 /*
 ** Lock the file with the lock specified by parameter eFileLock - one
 ** of the following:
@@ -74,6 +76,7 @@
 ** routine to lower a locking level.
 */
 
+```
 
 
 
