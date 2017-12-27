@@ -44,10 +44,37 @@
 * `UNLOCKED` ，无锁状态。数据库文件没有被加锁。
 * `SHARED` 共享状态。数据库文件被加了共享锁。可以多线程执行读操作，但不能进行写操作。
 * `RESERVED` 保留状态。数据库文件被加保留锁。表示数据库将要进行写操作。
-* `PENDING` 未决状态。表示即将写入数据库，正在等待其他读线程释放 `SHARED` 锁。一旦某个线程持有 `PENDING` 锁，其他线程就不能获取 `SHARED` 锁。这样一来，只要等所有读线程完成，释放SHARED锁后，它就可以进入 `EXCLUSIVE` 状态了。
+* `PENDING` 未决状态。表示即将写入数据库，正在等待其他读线程释放 `SHARED` 锁。一旦某个线程持有 `PENDING` 锁，其他线程就不能获取 `SHARED` 锁。这样一来，只要等所有读线程完成，释放 `SHARED` 锁后，它就可以进入 `EXCLUSIVE` 状态了。
 * `EXCLUSIVE` 独占锁。表示它可以写入数据库了。进入这个状态后，其他任何线程都不能访问数据库文件。因此为了并发性，它的持有时间越短越好。
 
 **一个线程只有拥有低级别锁时才能够获得更高一级的锁**
+
+/*
+** Lock the file with the lock specified by parameter eFileLock - one
+** of the following:
+**
+**     (1) SHARED_LOCK
+**     (2) RESERVED_LOCK
+**     (3) PENDING_LOCK
+**     (4) EXCLUSIVE_LOCK
+**
+** Sometimes when requesting one lock state, additional lock states
+** are inserted in between.  The locking might fail on one of the later
+** transitions leaving the lock state different from what it started but
+** still short of its goal.  The following chart shows the allowed
+** transitions and the inserted intermediate states:
+**
+**    UNLOCKED -> SHARED
+**    SHARED -> RESERVED
+**    SHARED -> (PENDING) -> EXCLUSIVE
+**    RESERVED -> (PENDING) -> EXCLUSIVE
+**    PENDING -> EXCLUSIVE
+**
+** This routine will only increase a lock.  Use the sqlite3OsUnlock()
+** routine to lower a locking level.
+*/
+
+
 
 
 ## 总结
