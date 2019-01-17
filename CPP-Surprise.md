@@ -37,7 +37,7 @@ int main()
 具体可以参考 [1](https://abseil.io/tips/49) 和 [2](https://en.wikipedia.org/wiki/Argument-dependent_name_lookup)
 
 ## Bad BOOL Macro
-iOS 32位下 BOOL 实际上并不是 bool，而是 signed char，则导致使用 runtime 做 model => json 时容易出错，当定义 BOOL 为真是，json value 为 1 而不是 true。
+iOS 32位下 BOOL 实际上并不是 bool，而是 signed char，则导致使用 runtime 做 model => json 时容易出错，当定义 BOOL 为真时，json value 为 1 而不是 true。
 
 ```c++
 
