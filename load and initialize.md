@@ -38,7 +38,7 @@
 
 ## 调用顺序
 
-+load: 核心方法 call_class_loads(),内部使用函数指针直接调用 + ，保证只调用一次 
++load: 核心方法 call_class_loads(),内部使用函数指针直接调用，保证只调用一次 
 ![](./images/call_class_loads.png)
 
 +initialize: 核心方法 callInitialize()，内部实现为 objc_msgSend。所以如果子类没有实现 initialize ，则在子类的 callInitialize() 方法中实际上是调用父类方法。这种场景将导致父类方法被调用多次。（取决于类层次关系）
