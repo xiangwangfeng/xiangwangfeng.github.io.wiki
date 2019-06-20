@@ -3,9 +3,13 @@ UINavigationController 对 UINavigationBar 的处理其实并不够优雅，想�
 https://tech.meituan.com/2018/10/25/navigation-transition-solution-and-best-practice-in-meituan.html
 
 简单需求的 hack 方案：
+
 1.设置 navigationbar 透明
+
 [self.navigationBar setBackgroundImage:[UIImage new] forBarMetrics:UIBarMetricsDefault];
 [self.navigationBar setShadowImage:[UIImage new]];
+
+
 2.在 nav 下的 vc 中统一添加 fakeNavigationBar (swizzle 完成，无需基类)
 
 这样 hack 方案可以照顾大多数场景且保持了 apple 对 nav 的定义限制，不影响其他 view 的排版布局过程。
